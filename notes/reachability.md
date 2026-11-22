@@ -50,3 +50,11 @@ Added 2026-11-21 (stage 3):
 - GeoJSON export (mode 1), click intercepted and the blob read back: 872 features = 391 official + 481 Overture, `attribution` has 2 entries, `parameters.mode` = `official-first`. Same as the local run.
 - Panel Hide/Show: height 540 px → 38 px → back; label follows.
 - Not checked on the live page: FlatGeobuf (checked locally only), modes 2 and 3 export, the real download dialog, QGIS.
+
+## After release 4 (stage 6, PR #4 merged at 2026-11-22T03:22:47Z; checked 2026-11-22)
+
+- Pages build for `main` (commit 5467688): `built`. `https://dwg7.unopengis.org/cvalda/` returned 200, 1,873,275 bytes, byte-identical to `main:docs/index.html`.
+- Opened in the Browser pane at `https://dwg7.unopengis.org/cvalda/#map=17.2/42.804/140.684`; no console errors.
+- Mode 1: "Overture buildings in view: 575. Added: 480. … 9." Mode 3: "GSI buildings in view: 325. Added: 265. … 4." These are the numbers after fusing (before: 576/481 and 391/314).
+- Overlay GeoJSON export, read back in the page: 900 features = 325 official + 575 Overture; no repeated Overture `id`; the `note` says parts are fused. Same as the local run.
+- The pane was in the background (`requestAnimationFrame` stalled), so the screen was **not looked at**; the numbers come from the status line and the export. Modes 1 and 3 exports and FlatGeobuf were not re-read on the live page.
