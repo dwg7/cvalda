@@ -46,7 +46,7 @@ Measurement scripts (not part of the build): `scripts/*.mjs`. Run with
 
 ## Data (measured 2026-11-21; see `notes/p0-measurements.md`)
 
-- Base: `https://stars.optgeo.org/bvmap-koicha-hokkaido`: MLT, z4–16, `BldA` z13–16, extent 8192, fields `vt_code`, `vt_lvorder`.
+- Base: `https://stars.optgeo.org/bvmap-koicha` (nationwide, MLT, z3–16, since 2026-11-27; D21). `BldA` z13–16, extent 8192, fields `vt_code`, `vt_lvorder`. The former `bvmap-koicha-hokkaido` (identical tiles in Hokkaido) may be removed around 2026-12-18.
 - Supplement: `https://stars.optgeo.org/overture_buildings`: MVT, **maxzoom 14** (z15+ is 404), layer `building`, extent 4096, has `id`, `height`, `sources`. Tiles have a buffer and the same `id` appears in neighbouring tiles, often cut differently. The code fuses copies with the same `id` (reading neighbouring z14 tiles when a z16 tile is on a z14 edge), and a z16 tile owns the buildings whose bounding-box centre lies in it (D9, D19, `notes/stage6.md`).
 - Reference: `https://stars.optgeo.org/bvmap` (MVT, whole Japan), GSI pmtiles.
 - At z16, koicha `BldA` equals official `BldA` in all tiles tested (21 tiles, 5 places).

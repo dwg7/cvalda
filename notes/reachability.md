@@ -68,3 +68,10 @@ cafebabe reported that a nationwide `bvmap-koicha` serves since 2026-11-27, that
 - Six tiles (z14–z16, Niseko, Kutchan, Sapporo, Abashiri) are **byte-identical** between `bvmap-koicha` and `bvmap-koicha-hokkaido`.
 - The published style `bvmap-koicha-starlight` now has one source, `https://stars.optgeo.org/bvmap-koicha` (`encoding: "mlt"`), 125 layers, 10 `BldA` layers. So the page already draws the official layer from the nationwide source; only the Worker still reads `-hokkaido` (`OFFICIAL_URL` in `src/fusion.worker.ts`).
 - Northern bound of the nationwide set is 46.0°N; whether it covers all of Hokkaido's islands was not checked tile by tile.
+
+## Worker switched to the nationwide source (2026-11-30)
+
+- `OFFICIAL_URL` in `src/fusion.worker.ts` is now `https://stars.optgeo.org/bvmap-koicha`. No other code referred to `-hokkaido`; the built `docs/index.html` holds no `bvmap-koicha-hokkaido` string.
+- Three more tiles at the edges of Hokkaido (Wakkanai 16/58558/23467, Rebun 16/58443/23497, Nemuro 16/59270/23998) are byte-identical between the two sources. That makes nine tiles in all.
+- Page (local build, Niseko station zoom 17.2, 1024×768): mode 1 "576 / Added 481 / 9", mode 3 "GSI buildings 325 / Added 264 / 4". The **live page before the switch** (still reading `-hokkaido`) gave the **same** numbers the same day. So the switch changes nothing here.
+- The numbers differ by one from the 2026-11-22 check (575 / 480, and 265). The Overture tile set has the same build time (2026-03-28) and the koicha tiles are identical, so the cause is **not known**. A different pane size on 11-22 (a different set of tiles in view) is possible but was not recorded. Node (`scripts/verify-overture-join.mjs 58378 24129`) gives 576 for these four tiles today, three runs in a row.
