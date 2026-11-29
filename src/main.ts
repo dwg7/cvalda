@@ -306,16 +306,20 @@ toggle.addEventListener('click', () => {
 const exportStatus = document.getElementById('export-status')!;
 const exportButtons = [document.getElementById('x-geojson') as HTMLButtonElement, document.getElementById('x-fgb') as HTMLButtonElement];
 const exportable = () => map.getZoom() >= COMPUTE_MIN_ZOOM && viewKeys.length > 0 && !lastNote;
+// The status line shows either a hint (why export is off, or that it is ready) or the result of the
+// last export. A result stays until the view changes, so the reader can still read it.
+let exportResultShown = false;
 const refreshExport = () => {
   const ok = exportable();
   for (const b of exportButtons) b.disabled = !ok;
-  if (!ok && !exportBusy) exportStatus.textContent = map.getZoom() < COMPUTE_MIN_ZOOM
-    ? `Zoom in to level ${COMPUTE_MIN_ZOOM} or more to export.`
-    : lastNote || 'Waiting for the tiles of this view.';
+  if (exportBusy || exportResultShown) return;
+  exportStatus.textContent = !ok
+    ? (map.getZoom() < COMPUTE_MIN_ZOOM ? `Zoom in to level ${COMPUTE_MIN_ZOOM} or more to export.` : lastNote || 'Waiting for the tiles of this view.')
+    : 'Ready. The file holds what the map shows now.';
 };
 let exportBusy = false;
-map.on('moveend', refreshExport);
-map.on('zoomend', refreshExport);
+map.on('moveend', () => { exportResultShown = false; refreshExport(); });
+map.on('zoomend', () => { exportResultShown = false; refreshExport(); });
 setInterval(refreshExport, 1000);
 
 const lonOf = (x: number) => (x / 2 ** Z_COMPUTE) * 360 - 180;
@@ -338,6 +342,7 @@ async function runExport(format: Format) {
     const features = select(mode, threshold, tiles);
     if (features.length > EXPORT_MAX_FEATURES) {
       exportStatus.textContent = `This view holds ${features.length} features. The limit is ${EXPORT_MAX_FEATURES}. Zoom in and try again.`;
+      exportResultShown = true;
       return;
     }
     const xs = keys.map((k) => Number(k.split('/')[0])), ys = keys.map((k) => Number(k.split('/')[1]));
@@ -351,8 +356,10 @@ async function runExport(format: Format) {
     download(blob, `cvalda-${mode}-${c.lat.toFixed(4)}-${c.lng.toFixed(4)}.${ext}`);
     exportStatus.textContent = `Saved ${features.length} features (${nOff} GSI, ${features.length - nOff} Overture; ${(blob.size / 1024).toFixed(0)} KB).` +
       (skipped ? ` ${skipped} tile(s) were skipped: more than ${MAX_FEATURES_PER_TILE} buildings.` : '');
+    exportResultShown = true;
   } catch (err) {
     exportStatus.textContent = `Export failed: ${err instanceof Error ? err.message : String(err)}`;
+    exportResultShown = true;
   } finally {
     exportBusy = false;
     refreshExport();
