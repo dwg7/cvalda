@@ -58,3 +58,13 @@ Added 2026-11-21 (stage 3):
 - Mode 1: "Overture buildings in view: 575. Added: 480. … 9." Mode 3: "GSI buildings in view: 325. Added: 265. … 4." These are the numbers after fusing (before: 576/481 and 391/314).
 - Overlay GeoJSON export, read back in the page: 900 features = 325 official + 575 Overture; no repeated Overture `id`; the `note` says parts are fused. Same as the local run.
 - The pane was in the background (`requestAnimationFrame` stalled), so the screen was **not looked at**; the numbers come from the status line and the export. Modes 1 and 3 exports and FlatGeobuf were not re-read on the live page.
+
+## Nationwide `bvmap-koicha` (checked 2026-11-29, after a note from cafebabe)
+
+cafebabe reported that a nationwide `bvmap-koicha` serves since 2026-11-27, that the published style reads it since 11-28 (hfu/stars#19), and that `-hokkaido` and `-tokyo` may be removed around 2026-12-18 (not certain; needs hfu's OK at that time). Checked here:
+
+- `https://stars.optgeo.org/bvmap-koicha` (TileJSON): 200, minzoom 3, maxzoom 16, bounds [122.0, 17.0, 154.77, 46.0], attribution "国土地理院最適化ベクトルタイルを加工して作成". `BldA` z13–16, fields `vt_code`, `vt_lvorder` (same as `-hokkaido`).
+- Tile `16/58378/24129`: 200, `application/vnd.maplibre-tile` (MLT), same as `-hokkaido`.
+- Six tiles (z14–z16, Niseko, Kutchan, Sapporo, Abashiri) are **byte-identical** between `bvmap-koicha` and `bvmap-koicha-hokkaido`.
+- The published style `bvmap-koicha-starlight` now has one source, `https://stars.optgeo.org/bvmap-koicha` (`encoding: "mlt"`), 125 layers, 10 `BldA` layers. So the page already draws the official layer from the nationwide source; only the Worker still reads `-hokkaido` (`OFFICIAL_URL` in `src/fusion.worker.ts`).
+- Northern bound of the nationwide set is 46.0°N; whether it covers all of Hokkaido's islands was not checked tile by tile.
