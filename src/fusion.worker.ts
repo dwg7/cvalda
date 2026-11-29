@@ -4,7 +4,9 @@ import { decodeOfficial, decodeOverture, type OvertureBuilding } from './fusion/
 import type { Poly } from './fusion/geom';
 
 const OVERTURE_URL = 'https://stars.optgeo.org/overture_buildings';
-const OFFICIAL_URL = 'https://stars.optgeo.org/bvmap-koicha-hokkaido';
+// Nationwide koicha (MLT). Same tiles as the former bvmap-koicha-hokkaido in Hokkaido (byte-identical,
+// checked 2026-11-29); the published style reads this source too (notes/reachability.md).
+const OFFICIAL_URL = 'https://stars.optgeo.org/bvmap-koicha';
 // Small caches keep memory low (target: 4 GB Chromebook).
 const OVERTURE_CACHE = 12; // decoded z14 tiles, about 3,500–5,000 buildings each (a tile on a z14 edge also reads its neighbours)
 const OFFICIAL_CACHE = 160; // decoded z16 tiles

@@ -88,3 +88,7 @@ Both the official tiles and the Overture z14 tiles carry buffers, so a building 
 ## D20: Corrected earlier notes (2026-11-22)
 
 Stages 4 and 5 notes got a correction box at the top. Released builds (PR #2, #3) carried the defect; the fix is in the stage 6 PR.
+
+## D21: Worker reads the nationwide `bvmap-koicha` (2026-11-30)
+
+hfu decided after cafebabe reported that `-hokkaido` and `-tokyo` may be removed around 2026-12-18. Same tiles in Hokkaido (nine tiles byte-identical); the published style already used the nationwide source. See `reachability.md`.
